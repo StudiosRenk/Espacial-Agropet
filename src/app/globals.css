@@ -1,0 +1,467 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   Design system — Espacial Agro Pet
+
+   A identidade vem do logo (dupla astronauta em um foguete) e da arte da hero
+   (céu azul de papel com nuvens recortadas). Traduzido para tela: um céu claro
+   que vai escurecendo até a noite estrelada da seção de clínica e volta ao
+   claro. Roxo-noite carrega o texto, laranja e amarelo são o acento — nunca
+   preenchimento.
+
+   DIREÇÃO: editorial e adulto. Nada de cartão com sombra repetido em grade,
+   nada de emoji, nada de gradiente arco-íris. A hierarquia sai de tipografia
+   grande, fios de 1px, numeração e espaço em branco.
+   ========================================================================== */
+
+@theme inline {
+  /* Roxo-noite do contorno do logo — é o preto do site */
+  --color-space: #2a1b4a;
+  --color-space-deep: #1a1030;
+  --color-space-soft: #3b2a63;
+  --color-space-line: #4a3878;
+
+  /* Roxo do foguete / fundo do perfil */
+  --color-grape: #7b3fa8;
+  --color-grape-light: #9a5fc8;
+
+  /* Céu — amostrado da arte da hero (public/images/hero.jpg) para que a
+     seção em código encoste sem emenda na seção em imagem */
+  --color-sky: #b2e6f5;
+  --color-sky-mid: #7fd0ec;
+  --color-sky-deep: #1e93c9;
+
+  /* Acentos do logo */
+  --color-sun: #ffc814;
+  --color-sun-deep: #e9a800;
+  --color-flare: #f5891f;
+  --color-flare-deep: #d96a00;
+
+  /* WhatsApp: o verde de marca (#25D366) dá 1,98:1 com branco e reprova no
+     WCAG AA. Botão usa o tom escuro; o de marca fica só em detalhe sem texto */
+  --color-wa: #147a45;
+  --color-wa-dark: #0f6338;
+  --color-wa-brand: #25d366;
+
+  /* Neutros */
+  --color-cloud: #f5fafd;
+  --color-cloud-dark: #e8f2f8;
+  --color-line: #e2eaf0;
+  --color-muted: #5f5a72;
+  --color-muted-light: #8b85a0;
+
+  --font-heading: var(--font-montserrat);
+  --font-body: var(--font-inter);
+
+  /* Curva única de movimento do site */
+  --ease-out-soft: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/*
+  IMPORTANTE: nada de reset "* { margin:0 }" fora de layer. No Tailwind v4 todo
+  o framework vive dentro de @layer e uma regra solta vence QUALQUER utilidade —
+  anularia mx-auto, px-*, py-* e derrubaria o grid inteiro. O Preflight já zera
+  as margens no lugar certo.
+*/
+
+html {
+  scroll-behavior: smooth;
+  /* compensa o header flutuante ao pular para uma âncora */
+  scroll-padding-top: 6.5rem;
+}
+
+body {
+  font-family: var(--font-body), system-ui, sans-serif;
+  color: #2a1b4a;
+  background: #ffffff;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading), system-ui, sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.02;
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+::selection {
+  background: #e2d5f2;
+  color: #2a1b4a;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #f5fafd;
+}
+::-webkit-scrollbar-thumb {
+  background: #cfe0ea;
+  border-radius: 999px;
+  border: 3px solid #f5fafd;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #7b3fa8;
+}
+
+/* Anel de foco visível em qualquer fundo */
+:focus-visible {
+  outline: 2px solid #7b3fa8;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* ==========================================================================
+   Composição
+   ========================================================================== */
+
+@utility shell {
+  width: 100%;
+  max-width: 82rem;
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+}
+
+@media (min-width: 1024px) {
+  .shell {
+    padding-inline: 3rem;
+  }
+}
+
+/* ==========================================================================
+   Tipografia fluida — sem breakpoint pulando degrau
+   ========================================================================== */
+
+/*
+  Escala contida, de site institucional. A hero mantém o corpo maior porque
+  divide espaço com a ilustração; as demais seções descem um degrau — título
+  gigante em toda seção é linguagem de campanha, não de empresa que a pessoa
+  vai confiar a saúde do animal.
+
+  O teto de 4,2rem na hero é medido: acima disso a terceira linha encosta na
+  orelha do cachorro da arte em telas de 1440px.
+*/
+@utility display-1 {
+  font-size: clamp(2.35rem, 4.9vw, 4.2rem);
+  line-height: 1.02;
+}
+
+@utility display-2 {
+  font-size: clamp(1.85rem, 3.3vw, 2.75rem);
+  line-height: 1.1;
+  font-weight: 700;
+  letter-spacing: -0.018em;
+}
+
+@utility display-3 {
+  font-size: clamp(1.4rem, 2.2vw, 1.85rem);
+  line-height: 1.18;
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   Botões
+   ========================================================================== */
+
+/*
+  Raio de 8px, não pílula. A cápsula arredondada é a assinatura visual de
+  landing page promocional; para uma clínica, o canto discreto passa mais
+  seriedade — e é o que se vê em qualquer software profissional.
+*/
+@utility btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 8px;
+  padding: 0.95rem 1.7rem;
+  font-family: var(--font-heading), system-ui, sans-serif;
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: -0.005em;
+  line-height: 1;
+  white-space: nowrap;
+  transition:
+    transform 0.45s var(--ease-out-soft),
+    box-shadow 0.45s var(--ease-out-soft),
+    color 0.35s var(--ease-out-soft);
+}
+
+/*
+  A cortina de hover sobe por baixo do texto (z-index -1). Anima só transform,
+  então roda na GPU e não repinta o botão inteiro.
+*/
+.btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  transform: translateY(101%);
+  transition: transform 0.5s var(--ease-out-soft);
+}
+
+.btn:hover::before,
+.btn:focus-visible::before {
+  transform: translateY(0);
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn:active {
+  transform: translateY(0);
+  transition-duration: 0.1s;
+}
+
+/*
+  A ação principal é o roxo-noite do logo, não o laranja. Laranja em botão
+  grande puxa a página para o registro promocional; aqui ele fica reservado
+  para fios e detalhes de estado, onde marca a identidade sem gritar.
+  Contraste do branco sobre #2a1b4a: 13,6:1.
+*/
+@utility btn-primary {
+  background: var(--color-space);
+  color: #fff;
+  box-shadow: 0 6px 18px -10px rgb(42 27 74 / 0.55);
+}
+
+.btn-primary::before {
+  background: var(--color-grape);
+}
+
+.btn-primary:hover,
+.btn-primary:focus-visible {
+  color: #fff;
+  box-shadow: 0 10px 24px -12px rgb(42 27 74 / 0.5);
+}
+
+@utility btn-ink {
+  background: var(--color-grape);
+  color: #fff;
+  box-shadow: 0 6px 18px -10px rgb(123 63 168 / 0.5);
+}
+
+.btn-ink::before {
+  background: var(--color-space);
+}
+
+.btn-ink:hover,
+.btn-ink:focus-visible {
+  color: #fff;
+}
+
+@utility btn-ghost {
+  border: 1px solid rgb(42 27 74 / 0.25);
+  color: var(--color-space);
+  background: transparent;
+}
+
+.btn-ghost::before {
+  background: var(--color-space);
+}
+
+.btn-ghost:hover,
+.btn-ghost:focus-visible {
+  color: #fff;
+  border-color: var(--color-space);
+}
+
+/* Ação principal quando o fundo é escuro: o roxo sumiria contra a seção */
+@utility btn-invert {
+  background: #ffffff;
+  color: var(--color-space);
+}
+
+.btn-invert::before {
+  background: var(--color-sun);
+}
+
+.btn-invert:hover,
+.btn-invert:focus-visible {
+  color: var(--color-space);
+}
+
+@utility btn-light {
+  border: 1px solid rgb(255 255 255 / 0.45);
+  color: #fff;
+  background: rgb(255 255 255 / 0.06);
+  backdrop-filter: blur(6px);
+}
+
+.btn-light::before {
+  background: #fff;
+}
+
+.btn-light:hover,
+.btn-light:focus-visible {
+  color: var(--color-space);
+  border-color: #fff;
+}
+
+@utility btn-sm {
+  padding: 0.78rem 1.35rem;
+  font-size: 0.84rem;
+}
+
+/* ==========================================================================
+   Fundos de seção
+   ========================================================================== */
+
+/*
+  Antes havia aqui um céu com estrelas e uma órbita, brincando com o nome
+  "Espacial". Ficou infantil para uma página que precisa passar confiança —
+  restou o roxo profundo do logo, com uma variação de luz quase imperceptível
+  para o bloco escuro não parecer um retângulo chapado.
+*/
+@utility night {
+  background: linear-gradient(165deg, #2a1b4a 0%, #211539 55%, #1a1030 100%);
+}
+
+/*
+  Bordas desvanecidas de um trilho horizontal: o conteúdo entra e sai por trás
+  de um fade em vez de ser cortado na régua da coluna. O vão é menor no celular
+  — 4rem numa tela de 390px comeria meia citação.
+*/
+@utility edge-fade {
+  --edge: 1.5rem;
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent 0,
+    #000 var(--edge),
+    #000 calc(100% - var(--edge)),
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    90deg,
+    transparent 0,
+    #000 var(--edge),
+    #000 calc(100% - var(--edge)),
+    transparent 100%
+  );
+}
+
+@media (min-width: 1024px) {
+  .edge-fade {
+    --edge: 7rem;
+  }
+}
+
+/*
+  Emenda da arte da hero no celular.
+
+  Lá a ilustração entra com `object-contain` alinhada embaixo, e o azul do
+  papel — mesmo sendo o mesmo tom do `bg-sky` — fica um fio mais escuro depois
+  da compressão, o que desenha uma linha horizontal onde a imagem começa.
+
+  A altura renderizada da arte é largura/1,777 (proporção do arquivo), ou seja
+  56,3vw. A máscara desvanece exatamente essa borda superior, então a
+  ilustração "nasce" do fundo em vez de ser colada nele.
+*/
+@media (max-width: 1023px) {
+  .hero-art-fade {
+    -webkit-mask-image: linear-gradient(
+      to top,
+      #000 calc(56.3vw - 9vw),
+      transparent 56.3vw
+    );
+    mask-image: linear-gradient(
+      to top,
+      #000 calc(56.3vw - 9vw),
+      transparent 56.3vw
+    );
+  }
+}
+
+/* ==========================================================================
+   Movimento
+   ========================================================================== */
+
+@keyframes drift {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+/* Mesma volta, no sentido contrário — a segunda fileira do mural de marcas */
+@keyframes drift-back {
+  from {
+    transform: translate3d(-50%, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes float-soft {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -14px, 0);
+  }
+}
+
+/* Entrada curta usada quando um bloco é remontado por troca de estado
+   (ex.: o painel de serviços) — o React remonta, o CSS reanima. */
+@keyframes float-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.animate-float-soft {
+  animation: float-soft 7s ease-in-out infinite;
+}
+
+.animate-twinkle {
+  animation: twinkle 3.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
