@@ -1,6 +1,5 @@
 "use client";
 
-import CountUp from "@/components/motion/CountUp";
 import WordReveal from "@/components/motion/WordReveal";
 import ScrollReveal from "@/components/motion/ScrollReveal";
 import { site, stats } from "@/data/site";
@@ -11,13 +10,13 @@ export default function SocialProof() {
     {
       network: "Instagram",
       label: site.social.instagramHandle,
-      note: `${stats.followers} seguidores`,
+      note: "Acompanhe nossas novidades",
       href: site.social.instagram,
     },
     {
       network: "Facebook",
       label: site.social.facebookHandle,
-      note: `${stats.recommendation}% recomendam`,
+      note: "Conheça nosso perfil",
       href: site.social.facebook,
     },
     {
@@ -38,12 +37,9 @@ export default function SocialProof() {
         <div className="grid items-end gap-10 lg:grid-cols-[auto_1fr] lg:gap-16">
           <div>
             <div className="flex items-start gap-2">
-              <CountUp
-                to={stats.recommendation}
-                className="font-heading text-[clamp(4rem,9vw,7rem)] leading-[0.85] font-bold tracking-[-0.03em] text-space tabular-nums"
-              />
+              <span className="font-heading text-[clamp(4rem,9vw,7rem)] leading-[0.85] font-bold tracking-[-0.03em] text-space tabular-nums">{stats.googleRating.toFixed(1).replace(".", ",")}</span>
               <span className="mt-2 font-heading text-3xl font-bold text-grape lg:text-4xl">
-                %
+                /5
               </span>
             </div>
           </div>
@@ -51,12 +47,13 @@ export default function SocialProof() {
           <div className="pb-3">
             <WordReveal
               as="h2"
-              text="recomendam a Espacial Agro Pet no Facebook"
+              text="Nossa reputação no Google"
               className="display-3 block max-w-xl text-space"
             />
             <p className="mt-5 text-[0.92rem] text-space/65">
-              {stats.reviews} avaliações no Facebook · {stats.followers} seguidores
+              {stats.googleReviews} avaliações no Google · consulta em 29/12/2026
             </p>
+            <a href={site.address.mapsUrl} target="_blank" rel="noopener noreferrer" className="btn btn-ink mt-6">Ver avaliações no Google</a>
           </div>
         </div>
         {/* Canais — onde a reputação pode ser conferida */}

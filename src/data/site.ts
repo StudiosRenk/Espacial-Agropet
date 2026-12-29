@@ -24,19 +24,14 @@ export const site = {
   email: "jmsantim.agropecuaria@gmail.com",
 
   address: {
-    street: "Avenida Capitão Casa, 1399",
+    street: "Avenida Capitão Casa, 1396",
     district: "Bairro dos Casa",
     city: "São Bernardo do Campo",
     state: "SP",
     zip: "09812-000",
-    full: "Avenida Capitão Casa, 1399 — São Bernardo do Campo, SP, 09812-000",
+    full: "Avenida Capitão Casa, 1396 — São Bernardo do Campo, SP, 09812-000",
     mapsUrl:
-      "https://www.google.com/maps/search/?api=1&query=Avenida+Capit%C3%A3o+Casa+1399+S%C3%A3o+Bernardo+do+Campo+SP",
-    /*
-      Coordenadas aproximadas da Av. Capitão Casa, em São Bernardo do Campo.
-      Confirmar no Google Business antes de publicar — o JSON-LD usa este par.
-    */
-    geo: { lat: -23.7104, lng: -46.5619 },
+      "https://www.google.com/maps/search/?api=1&query=Espacial+Agro+Pet&query_place_id=ChIJy78sem5BzpQReCqBaSd0N7Q",
   },
 
   social: {
@@ -49,17 +44,16 @@ export const site = {
   },
 
   hours: [
-    { days: "Segunda a sexta", time: "08h — 19h" },
-    { days: "Sábado", time: "08h — 18h" },
-    { days: "Domingo", time: "09h — 13h" },
+    { days: "Segunda a sexta", time: "08h — 18h" },
+    { days: "Sábado", time: "08h — 16h" },
+    { days: "Domingo", time: "Fechado" },
   ],
 } as const;
 
 /** Números usados na prova social. Só entram aqui dados confirmados. */
 export const stats = {
-  recommendation: 96, // % de recomendação na ficha do Facebook
-  reviews: 11, // avaliações que sustentam esse percentual
-  followers: 918, // seguidores do perfil
+  googleRating: 4.9, // Consulta ao perfil público em 29/12/2026
+  googleReviews: 207,
   fronts: 7, // frentes de atendimento (ver services.ts)
 } as const;
 

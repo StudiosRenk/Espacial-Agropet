@@ -42,7 +42,7 @@ export default function Location() {
       <div className="shell">
         <SectionHeading
           title="No Bairro dos Casa, em São Bernardo do Campo"
-          lead="Estacionamento na avenida, atendimento de segunda a domingo e entrega para os bairros vizinhos."
+          lead="Estacionamento na avenida, atendimento de segunda a sábado e entrega para os bairros vizinhos."
         />
 
         <div className="mt-14 grid gap-12 lg:grid-cols-[1fr_1.2fr] lg:gap-16">
@@ -95,7 +95,7 @@ export default function Location() {
           <div className="relative min-h-[24rem] overflow-hidden rounded-xl border border-line lg:min-h-full">
             <iframe
               title={`Mapa com a localização da ${site.name}`}
-              src={`https://www.google.com/maps?q=${encodeURIComponent(site.address.full)}&output=embed`}
+              src={`https://www.google.com/maps?q=${encodeURIComponent("Espacial Agro Pet, " + site.address.full)}&output=embed`}
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
               className="absolute inset-0 h-full w-full"
