@@ -95,7 +95,7 @@ export default function Location() {
           <div className="relative min-h-[24rem] overflow-hidden rounded-xl border border-line lg:min-h-full">
             <iframe
               title={`Mapa com a localização da ${site.name}`}
-              src="https://www.google.com/maps?q=Avenida%20Capit%C3%A3o%20Casa%2C%201399%2C%20S%C3%A3o%20Bernardo%20do%20Campo%2C%20SP&output=embed"
+              src={`https://www.google.com/maps?q=${encodeURIComponent(site.address.full)}&output=embed`}
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
               className="absolute inset-0 h-full w-full"

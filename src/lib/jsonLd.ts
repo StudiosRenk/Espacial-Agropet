@@ -99,11 +99,6 @@ const business = {
   paymentAccepted: "Dinheiro, Pix, cartão de débito, cartão de crédito",
   address,
   hasMap: site.address.mapsUrl,
-  geo: {
-    "@type": "GeoCoordinates",
-    latitude: site.address.geo.lat,
-    longitude: site.address.geo.lng,
-  },
   areaServed: [
     { "@type": "City", name: "São Bernardo do Campo" },
     { "@type": "City", name: "Santo André" },

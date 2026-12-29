@@ -103,14 +103,11 @@ export const metadata: Metadata = {
 
   /*
     Sinais de negócio local que não têm campo próprio no Metadata do Next.
-    O Google os lê como dica de geolocalização da página, e são o mesmo par de
-    coordenadas do JSON-LD.
+    Coordenadas precisas serão adicionadas após confirmação da ficha oficial.
   */
   other: {
     "geo.region": "BR-SP",
     "geo.placename": site.address.city,
-    "geo.position": `${site.address.geo.lat};${site.address.geo.lng}`,
-    ICBM: `${site.address.geo.lat}, ${site.address.geo.lng}`,
   },
 };
 
