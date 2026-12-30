@@ -42,19 +42,13 @@ const openingHours = [
     "@type": "OpeningHoursSpecification",
     dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
     opens: "08:00",
-    closes: "19:00",
+    closes: "18:00",
   },
   {
     "@type": "OpeningHoursSpecification",
     dayOfWeek: ["Saturday"],
     opens: "08:00",
-    closes: "18:00",
-  },
-  {
-    "@type": "OpeningHoursSpecification",
-    dayOfWeek: ["Sunday"],
-    opens: "09:00",
-    closes: "13:00",
+    closes: "16:00",
   },
 ];
 
@@ -99,11 +93,6 @@ const business = {
   paymentAccepted: "Dinheiro, Pix, cartão de débito, cartão de crédito",
   address,
   hasMap: site.address.mapsUrl,
-  geo: {
-    "@type": "GeoCoordinates",
-    latitude: site.address.geo.lat,
-    longitude: site.address.geo.lng,
-  },
   areaServed: [
     { "@type": "City", name: "São Bernardo do Campo" },
     { "@type": "City", name: "Santo André" },
@@ -149,12 +138,7 @@ const business = {
     })),
   },
 
-  /*
-    Sem `aggregateRating`. O que existe hoje é um percentual de recomendação do
-    Facebook (96% em 11 avaliações), que NÃO é nota de 1 a 5 — declarar isso
-    como `ratingValue` é dado estruturado inválido e motivo de penalização.
-    Quando houver nota real no Google, ela entra aqui.
-  */
+  // Sem aggregateRating de autoavaliação do próprio estabelecimento.
 };
 
 const faqPage = {
@@ -202,4 +186,4 @@ export const jsonLd = {
 export const metaDescription = DESCRIPTION;
 
 /** Usado no texto da página e no `<meta>` para não divergirem. */
-export const reviewSummary = `${stats.recommendation}% de recomendação em ${stats.reviews} avaliações`;
+export const reviewSummary = `${stats.googleRating.toFixed(1).replace(".", ",")}/5 em ${stats.googleReviews} avaliações no Google`;

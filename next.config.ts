@@ -1,11 +1,9 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  images: {
-    // Todas as imagens são locais (public/images). O Next converte para
-    // AVIF/WebP sob demanda.
-    formats: ["image/avif", "image/webp"],
-  },
+  // Site institucional sem servidor: o build gera out/ para public_html.
+  output: "export",
+  images: { unoptimized: true },
 };
 
 export default nextConfig;

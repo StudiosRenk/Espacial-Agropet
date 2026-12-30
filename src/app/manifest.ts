@@ -6,6 +6,8 @@ import { site } from "@/data/site";
  * mas dá nome, ícone e cor certos quando alguém adiciona o site à tela inicial
  * do celular, que é como muito cliente volta a uma loja de bairro.
  */
+export const dynamic = "force-static";
+
 export default function manifest(): MetadataRoute.Manifest {
   return {
     name: `${site.name} — ${site.tagline}`,

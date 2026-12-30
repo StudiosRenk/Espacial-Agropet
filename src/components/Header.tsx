@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 import Logo from "@/components/ui/Logo";
 import { nav, site } from "@/data/site";
@@ -17,7 +18,9 @@ export default function Header() {
   const [solid, setSolid] = useState(false);
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState<string>("");
-  const panelRef = useRef<HTMLDivElement | null>(null);
+  const pathname = usePathname();
+  const isHome = pathname === "/";
+  const isSolid = solid || !isHome;
 
   useEffect(() => {
     const onScroll = () => setSolid(window.scrollY > 40);
@@ -28,6 +31,7 @@ export default function Header() {
 
   // Marca no menu a seção que está ocupando o meio da tela.
   useEffect(() => {
+    if (!isHome) return;
     const ids = nav.map((item) => item.href.replace("#", ""));
     const sections = ids
       .map((id) => document.getElementById(id))
@@ -47,9 +51,9 @@ export default function Header() {
 
     sections.forEach((section) => observer.observe(section));
     return () => observer.disconnect();
-  }, []);
+  }, [isHome]);
 
-  // Menu aberto no celular trava o corpo e fecha no Esc.
+  // Fecha no Esc e ao trocar para o layout desktop.
   useEffect(() => {
     if (!open) return;
 
@@ -57,12 +61,13 @@ export default function Header() {
       if (event.key === "Escape") setOpen(false);
     };
 
-    const previous = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
+    const desktop = window.matchMedia("(min-width: 1280px)");
+    const onResize = () => { if (desktop.matches) setOpen(false); };
+    desktop.addEventListener("change", onResize);
     window.addEventListener("keydown", onKey);
 
     return () => {
-      document.body.style.overflow = previous;
+      desktop.removeEventListener("change", onResize);
       window.removeEventListener("keydown", onKey);
     };
   }, [open]);
@@ -70,20 +75,20 @@ export default function Header() {
   return (
     <header
       className={`fixed inset-x-0 top-0 z-[65] transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-        solid
+        isSolid
           ? "border-b border-line/80 bg-white/94 py-2.5 shadow-[0_10px_40px_-24px_rgba(42,27,74,0.5)] backdrop-blur-xl"
           : "border-b border-transparent bg-transparent py-5"
       }`}
     >
       <div className="shell flex items-center justify-between gap-6">
-        <Logo size={solid ? 46 : 56} className="transition-all duration-500" />
+        <Logo size={isSolid ? 46 : 56} className="transition-all duration-500" />
 
-        <nav aria-label="Navegação principal" className="hidden lg:block">
-          <ul className="flex items-center gap-9">
+        <nav aria-label="Navegação principal" className="hidden xl:block">
+          <ul className="flex items-center gap-6 2xl:gap-9">
             {nav.map((item) => (
               <li key={item.href}>
                 <a
-                  href={item.href}
+                  href={`/${item.href}`}
                   aria-current={active === item.href ? "true" : undefined}
                   className="group relative block py-1 font-heading text-[0.88rem] font-bold text-space transition-colors duration-300 hover:text-grape"
                 >
@@ -102,7 +107,7 @@ export default function Header() {
         <div className="flex items-center gap-3">
           <a
             href={site.phone.href}
-            className="hidden font-heading text-[0.88rem] font-bold text-space transition-colors duration-300 hover:text-grape xl:block"
+            className="hidden font-heading text-[0.88rem] font-bold text-space transition-colors duration-300 hover:text-grape 2xl:block"
           >
             {site.phone.label}
           </a>
@@ -122,7 +127,7 @@ export default function Header() {
             aria-expanded={open}
             aria-controls="menu-mobile"
             aria-label={open ? "Fechar menu" : "Abrir menu"}
-            className="flex h-11 w-11 items-center justify-center rounded-full border border-space/15 bg-white/70 text-space backdrop-blur transition-colors duration-300 hover:border-space/40 lg:hidden"
+            className="flex h-11 w-11 items-center justify-center rounded-full border border-space/15 bg-white/70 text-space backdrop-blur transition-colors duration-300 hover:border-space/40 xl:hidden"
           >
             {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -132,9 +137,10 @@ export default function Header() {
       {/* Painel do celular: desliza de cima, sem cobrir o header */}
       <div
         id="menu-mobile"
-        ref={panelRef}
-        className={`overflow-hidden transition-[max-height,opacity] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] lg:hidden ${
-          open ? "max-h-[70vh] opacity-100" : "max-h-0 opacity-0"
+        inert={!open}
+        aria-hidden={!open}
+        className={`transition-[max-height,opacity] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] xl:hidden ${
+          open ? "max-h-[calc(100dvh-5rem)] overflow-y-auto opacity-100" : "max-h-0 overflow-hidden opacity-0"
         }`}
       >
         <nav
@@ -142,16 +148,13 @@ export default function Header() {
           className="shell border-t border-line bg-white/95 py-6 backdrop-blur-xl"
         >
           <ul className="flex flex-col">
-            {nav.map((item, index) => (
+            {nav.map((item) => (
               <li key={item.href} className="border-b border-line/70 last:border-0">
                 <a
-                  href={item.href}
+                  href={`/${item.href}`}
                   onClick={() => setOpen(false)}
                   className="flex items-baseline gap-4 py-4 font-heading text-xl font-extrabold text-space"
                 >
-                  <span className="font-heading text-[0.7rem] font-bold text-grape/70">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
                   {item.label}
                 </a>
               </li>

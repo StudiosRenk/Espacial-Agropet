@@ -14,9 +14,9 @@ import { stats } from "@/data/site";
  */
 const facts = [
   {
-    value: `${stats.recommendation}%`,
-    label: "de recomendação",
-    note: `${stats.reviews} avaliações no Facebook`,
+    value: `${stats.googleRating.toFixed(1).replace(".", ",")}/5`,
+    label: "no Google",
+    note: `${stats.googleReviews} avaliações`,
   },
   {
     value: "7",
@@ -24,9 +24,9 @@ const facts = [
     note: "Da consulta à ração das aves",
   },
   {
-    value: "7 dias",
+    value: "6 dias",
     label: "por semana",
-    note: "Inclusive domingo de manhã",
+    note: "De segunda a sábado",
   },
   {
     value: "Taxi Dog",

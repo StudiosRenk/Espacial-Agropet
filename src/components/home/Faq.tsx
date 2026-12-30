@@ -75,6 +75,7 @@ export default function Faq() {
 
                   <div
                     id={`resposta-${index}`}
+                    aria-hidden={!isOpen}
                     className={`grid transition-[grid-template-rows,opacity] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
                       isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
                     }`}

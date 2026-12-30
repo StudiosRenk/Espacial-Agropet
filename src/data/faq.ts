@@ -22,7 +22,7 @@ export const faq: FaqItem[] = [
   {
     question: "A Espacial Agro Pet faz exames de sangue no local?",
     answer:
-      "Sim. A coleta é feita na própria clínica, na Avenida Capitão Casa, 1399, e o resultado é interpretado pelo veterinário que acompanha o seu pet. Também realizamos exames de imagem, o que evita ter de procurar outro endereço para fechar o diagnóstico.",
+      "Sim. A coleta é feita na própria clínica, na Avenida Capitão Casa, 1396, e o resultado é interpretado pelo veterinário que acompanha o seu pet. Também realizamos exames de imagem, o que evita ter de procurar outro endereço para fechar o diagnóstico.",
   },
   {
     question: "Vocês buscam e levam o pet para o banho e tosa?",
@@ -42,7 +42,7 @@ export const faq: FaqItem[] = [
   {
     question: "Qual o endereço e o horário de funcionamento?",
     answer:
-      "Ficamos na Avenida Capitão Casa, 1399, no Bairro dos Casa, em São Bernardo do Campo (CEP 09812-000). Abrimos de segunda a sexta das 8h às 19h, aos sábados das 8h às 18h e aos domingos das 9h às 13h. Em feriados, confirme o horário pelo telefone (11) 4351-6019.",
+      "Ficamos na Avenida Capitão Casa, 1396, no Bairro dos Casa, em São Bernardo do Campo (CEP 09812-000). Abrimos de segunda a sexta das 8h às 18h e aos sábados das 8h às 16h. Aos domingos, estamos fechados. Em feriados, confirme o horário pelo telefone (11) 4351-6019.",
   },
   {
     question: "Além de cães e gatos, vocês atendem outros animais?",

@@ -49,7 +49,7 @@ export default function Footer() {
               {nav.map((item) => (
                 <li key={item.href}>
                   <a
-                    href={item.href}
+                    href={`/${item.href}`}
                     className="text-[0.95rem] text-muted transition-colors duration-300 hover:text-grape"
                   >
                     {item.label}
